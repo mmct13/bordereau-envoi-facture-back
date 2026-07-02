@@ -1,6 +1,8 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using NumeroBordereaux.Application.Interfaces;
 using NumeroBordereaux.Persistence.Data;
+using NumeroBordereaux.Persistence.Repositories;
 
 namespace NumeroBordereaux.Persistence;
 
@@ -10,7 +12,7 @@ public static class DependencyInjection
     {
         services.AddDbContext<ApplicationDbContext>(options =>
             options.UseSqlServer(connectionString));
-        
+        services.AddScoped<IUtilisateurRepository, UtilisateurRepository>();
         return services;
     }
 }

@@ -1,0 +1,419 @@
+{
+  "info": {
+    "name": "Numero Bordereaux API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_postman_id": "numero-bordereaux-api",
+    "author": {
+      "name": "Hénoc Ori",
+      "email": "hori@bnetd.ci"
+    }
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userName\": \"votre_login\",\n  \"passWord\": \"votre_mot_de_passe\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "login"]
+            }
+          }
+        },
+        {
+          "name": "Refresh Token",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/refresh",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "refresh"]
+            }
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{accessToken}}"}]},
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/logout",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "logout"]
+            }
+          }
+        },
+        {
+          "name": "Get Current User",
+          "request": {
+            "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{accessToken}}"}]},
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/me",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "me"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Bordereaux",
+      "item": [
+        {
+          "name": "Get All Bordereaux",
+          "request": {
+            "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{accessToken}}"}]},
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/bordereaux",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "bordereaux"]
+            }
+          }
+        },
+        {
+          "name": "Get Bordereau by ID",
+          "request": {
+            "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{accessToken}}"}]},
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/bordereaux/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "bordereaux", ":id"],
+              "variable": [{"key": "id", "value": "bordereau-guid"}]
+            }
+          }
+        },
+        {
+          "name": "Create Bordereau",
+          "request": {
+            "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{accessToken}}"}]},
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codeEntiteEmettriceBord\": \"00111\",\n  \"codeEntiteReceptriceBord\": \"00000\",\n  \"codeClientBord\": \"012345\",\n  \"nomClientBord\": \"Nom Client\",\n  \"mentionFinalite\": \"Vente\",\n  \"nombrePiecesJointeBord\": 1,\n  \"observationsBord\": \"Observations\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/bordereaux",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "bordereaux"]
+            }
+          }
+        },
+        {
+          "name": "Update Bordereau",
+          "request": {
+            "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{accessToken}}"}]},
+            "method": "PUT",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"bordereau-guid\",\n  \"codeEntiteEmettriceBord\": \"00111\",\n  \"codeEntiteReceptriceBord\": \"00000\",\n  \"codeClientBord\": \"012345\",\n  \"nomClientBord\": \"Nom Client Modifié\",\n  \"mentionFinalite\": \"Vente\",\n  \"nombrePiecesJointeBord\": 2,\n  \"observationsBord\": \"Observations modifiées\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/bordereaux/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "bordereaux", ":id"],
+              "variable": [{"key": "id", "value": "bordereau-guid"}]
+            }
+          }
+        },
+        {
+          "name": "Delete Bordereau",
+          "request": {
+            "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{accessToken}}"}]},
+            "method": "DELETE",
+            "url": {
+              "raw": "{{baseUrl}}/api/bordereaux/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "bordereaux", ":id"],
+              "variable": [{"key": "id", "value": "bordereau-guid"}]
+            }
+          }
+        },
+        {
+          "name": "Validate Bordereau",
+          "request": {
+            "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{accessToken}}"}]},
+            "method": "PATCH",
+            "url": {
+              "raw": "{{baseUrl}}/api/bordereaux/:id/valider",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "bordereaux", ":id", "valider"],
+              "variable": [{"key": "id", "value": "bordereau-guid"}]
+            }
+          }
+        },
+        {
+          "name": "Reject Bordereau",
+          "request": {
+            "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{accessToken}}"}]},
+            "method": "PATCH",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"motif\": \"ErreurDocument\",\n  \"commentaire\": \"Document incomplet\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/bordereaux/:id/rejeter",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "bordereaux", ":id", "rejeter"],
+              "variable": [{"key": "id", "value": "bordereau-guid"}]
+            }
+          }
+        },
+        {
+          "name": "Transmit Bordereau",
+          "request": {
+            "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{accessToken}}"}]},
+            "method": "PATCH",
+            "url": {
+              "raw": "{{baseUrl}}/api/bordereaux/:id/transmettre",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "bordereaux", ":id", "transmettre"],
+              "variable": [{"key": "id", "value": "bordereau-guid"}]
+            }
+          }
+        },
+        {
+          "name": "Acknowledge Reception",
+          "request": {
+            "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{accessToken}}"}]},
+            "method": "PATCH",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"dateAccuse\": \"2026-07-02\",\n  \"signataire\": \"Nom Signataire\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/bordereaux/:id/accuser",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "bordereaux", ":id", "accuser"],
+              "variable": [{"key": "id", "value": "bordereau-guid"}]
+            }
+          }
+        },
+        {
+          "name": "Close Bordereau",
+          "request": {
+            "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{accessToken}}"}]},
+            "method": "PATCH",
+            "url": {
+              "raw": "{{baseUrl}}/api/bordereaux/:id/clore",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "bordereaux", ":id", "clore"],
+              "variable": [{"key": "id", "value": "bordereau-guid"}]
+            }
+          }
+        },
+        {
+          "name": "Archive Bordereau",
+          "request": {
+            "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{accessToken}}"}]},
+            "method": "PATCH",
+            "url": {
+              "raw": "{{baseUrl}}/api/bordereaux/:id/archiver",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "bordereaux", ":id", "archiver"],
+              "variable": [{"key": "id", "value": "bordereau-guid"}]
+            }
+          }
+        },
+        {
+          "name": "Get Bordereau PDF",
+          "request": {
+            "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{accessToken}}"}]},
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/bordereaux/:id/pdf",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "bordereaux", ":id", "pdf"],
+              "variable": [{"key": "id", "value": "bordereau-guid"}]
+            }
+          }
+        },
+        {
+          "name": "Get Stats",
+          "request": {
+            "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{accessToken}}"}]},
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/bordereaux/stats",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "bordereaux", "stats"]
+            }
+          }
+        },
+        {
+          "name": "Get Next Number",
+          "request": {
+            "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{accessToken}}"}]},
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/bordereaux/numero/prochain?codeEntite=00111",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "bordereaux", "numero", "prochain"],
+              "query": [{"key": "codeEntite", "value": "00111"}]
+            }
+          }
+        },
+        {
+          "name": "Add Piece to Bordereau",
+          "request": {
+            "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{accessToken}}"}]},
+            "method": "POST",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {"key": "fichier", "type": "file", "src": []},
+                {"key": "nbExemplaires", "value": "1"},
+                {"key": "observations", "value": "Observations piece"}
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/bordereaux/:id/pieces",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "bordereaux", ":id", "pieces"],
+              "variable": [{"key": "id", "value": "bordereau-guid"}]
+            }
+          }
+        },
+        {
+          "name": "Download Piece",
+          "request": {
+            "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{accessToken}}"}]},
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/bordereaux/:bordereauId/pieces/:pieceId/telecharger",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "bordereaux", ":bordereauId", "pieces", ":pieceId", "telecharger"],
+              "variable": [
+                {"key": "bordereauId", "value": "bordereau-guid"},
+                {"key": "pieceId", "value": "1"}
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Utilisateurs",
+      "item": [
+        {
+          "name": "Get All Utilisateurs",
+          "request": {
+            "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{accessToken}}"}]},
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/utilisateurs",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "utilisateurs"]
+            }
+          }
+        },
+        {
+          "name": "Get Utilisateur by ID",
+          "request": {
+            "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{accessToken}}"}]},
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/utilisateurs/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "utilisateurs", ":id"],
+              "variable": [{"key": "id", "value": "utilisateur-guid"}]
+            }
+          }
+        },
+        {
+          "name": "Get Current Utilisateur",
+          "request": {
+            "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{accessToken}}"}]},
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/utilisateurs/me",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "utilisateurs", "me"]
+            }
+          }
+        },
+        {
+          "name": "Create Utilisateur",
+          "request": {
+            "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{accessToken}}"}]},
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"login\": \"nouvel_utilisateur\",\n  \"email\": \"utilisateur@exemple.com\",\n  \"matricule\": \"12345\",\n  \"nom\": \"Nom\",\n  \"prenom\": \"Prénom\",\n  \"codeEntite\": \"00111\",\n  \"profil\": \"AGENT_EMETTEUR\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/utilisateurs?motDePasse=MotDePasse123!",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "utilisateurs"],
+              "query": [{"key": "motDePasse", "value": "MotDePasse123!"}]
+            }
+          }
+        },
+        {
+          "name": "Update Utilisateur",
+          "request": {
+            "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{accessToken}}"}]},
+            "method": "PUT",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"utilisateur-guid\",\n  \"login\": \"nouvel_utilisateur_modifie\",\n  \"email\": \"utilisateur_modifie@exemple.com\",\n  \"matricule\": \"12345\",\n  \"nom\": \"Nom Modifié\",\n  \"prenom\": \"Prénom Modifié\",\n  \"codeEntite\": \"00111\",\n  \"profil\": \"AGENT_EMETTEUR\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/utilisateurs/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "utilisateurs", ":id"],
+              "variable": [{"key": "id", "value": "utilisateur-guid"}]
+            }
+          }
+        },
+        {
+          "name": "Delete (Deactivate) Utilisateur",
+          "request": {
+            "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{accessToken}}"}]},
+            "method": "DELETE",
+            "url": {
+              "raw": "{{baseUrl}}/api/utilisateurs/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "utilisateurs", ":id"],
+              "variable": [{"key": "id", "value": "utilisateur-guid"}]
+            }
+          }
+        },
+        {
+          "name": "Activate Utilisateur",
+          "request": {
+            "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{accessToken}}"}]},
+            "method": "PATCH",
+            "url": {
+              "raw": "{{baseUrl}}/api/utilisateurs/:id/activer",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "utilisateurs", ":id", "activer"],
+              "variable": [{"key": "id", "value": "utilisateur-guid"}]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {"key": "baseUrl", "value": "http://localhost:5000"},
+    {"key": "accessToken", "value": ""}
+  ]
+}

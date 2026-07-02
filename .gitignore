@@ -44,3 +44,9 @@ ScaffoldingReadMe.txt
 
 # Dependency directories
 node_modules/
+
+# Fichiers uploadés par les utilisateurs
+uploads/
+
+*.md
+*.png
