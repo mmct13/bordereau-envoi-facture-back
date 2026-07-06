@@ -62,6 +62,18 @@ builder.Services.AddAuthentication(options =>
 
 builder.Services.AddAuthorization();
 
+// Configuration CORS : autorise le frontend Angular en développement
+// AllowCredentials() est requis pour le cookie HttpOnly refreshToken
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("PolitiqueFrontend", politique =>
+        politique
+            .WithOrigins("http://localhost:4200")
+            .AllowAnyHeader()
+            .AllowAnyMethod()
+            .AllowCredentials());
+});
+
 // Add layers
 // builder.Services.AddApplication();
 builder.Services.AddInfrastructure();
@@ -84,6 +96,8 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+app.UseRouting(); // Doit précéder UseCors pour que les préflights OPTIONS soient interceptés
+app.UseCors("PolitiqueFrontend");
 app.UseAuthentication();
 app.UseAuthorization();
 
